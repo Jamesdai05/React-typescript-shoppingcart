@@ -1,4 +1,4 @@
-import { Button, Card } from "@mui/material"
+import { Button, Typography } from "@mui/material"
 
 // types
 import { type CartItemType } from "../../App"
@@ -20,8 +20,13 @@ const Item: React.FC<ItemProp> = ({item,handleAddCart}) => {
       <Wrapper>
           <img src={item.image} alt={item.title} />
           <div>
-              <h3>{item.title}</h3>
-              <p>{item.description}</p>
+              <Typography
+              variant="h4"
+              component="h4"
+              noWrap={true}>{item.title}</Typography>
+              <Typography
+                component="p"
+                noWrap={false}>{item.description.slice(0,150)}</Typography>
               <h3>${item.price}</h3>
           </div>
           <Button

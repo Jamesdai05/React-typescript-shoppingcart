@@ -4,14 +4,14 @@ import { getProducts } from './api';
 
 // COMPONENTS
 import AddShoppingCartIcon from "@mui/icons-material/AddShoppingCart";
-import BadgeIcon from "@mui/icons-material/Badge";
+import Badge from "@mui/material/Badge";
 import { CircularProgress, Typography } from "@mui/material";
 import Grid from "@mui/material/Grid";
-
-import { LinearProgress, Drawer} from '@mui/material';
+import {Drawer} from '@mui/material';
+import Cart from "./components/cart/Cart";
 
 // styles
-import { Wrapper } from './App.styles';
+import { Wrapper, StyledButton } from './App.styles';
 import Item from './components/item/Item';
 
 export type CartItemType={
@@ -34,13 +34,32 @@ function App() {
     queryFn: getProducts,
 })
 
-  console.log(data)
+  // console.log(data)
 
-  const getTotalItems=()=>null
+  const getTotalItems = (items: CartItemType[]) =>
+    items.reduce((sum, item) => sum + item.amount, 0);
 
-  const handleAddToCart = (clickedItem: CartItemType) => null;
+  const handleAddToCart = (clickedItem: CartItemType) =>setCartItems(prev=>{
+    const isInTheCart=prev.find(cartItem=>cartItem.id === clickedItem.id)
 
-  const handleRemoveFromCart=()=>null
+    if(isInTheCart){
+      return prev.map(item=>item.id ===clickedItem.id ? {...item,amount:item.amount+1} : item)
+    }
+    return [...prev,{...clickedItem,amount:1}]
+  });
+
+  const handleRemoveFromCart=(id:number)=>setCartItems(prev=>{
+    return prev.reduce((a,item)=>{
+      if(item.id===id){
+        if(item.amount===1) return a
+        return [...a,{...item,amount:item.amount-1}]
+      }else{
+        return [...a,item]
+      }
+    },[] as CartItemType[])
+  })
+
+  // console.log(getTotalItems(cartItems))
 
   return (
       <>
@@ -57,28 +76,45 @@ function App() {
           )}
           {error && <div>Something wrong with page loading...</div>}
           <Wrapper>
+              {/* <Typography
+                  variant="h2"
+                  component="h1"
+                  gutterBottom
+                  sx={{ textAlign: "center", my: 4, fontWeight: "bold" }}
+              >
+                  Shopping
+              </Typography> */}
+              <Drawer
+                  anchor="right"
+                  open={cartOpen}
+                  onClose={() => setCartOpen(false)}
+                  onClick={() => console.log("clicked")}
+              >
+                  <Cart cartItems={cartItems} addToCart={handleAddToCart} removeFromCart={handleRemoveFromCart} />
+              </Drawer>
               <div className="header">
-                  <Typography
-                      variant="h2"
-                      component="h1"
-                      gutterBottom
-                      sx={{ textAlign: "center", my: 4, fontWeight: "bold" }}
-                  >
-                      Shopping
-                  </Typography>
-                  <Drawer anchor='right' open={cartOpen} onClose={()=>setCartOpen(false)} variant="permanent" sx={{display:"flex",alignItems:"center",width:"100px"}} onClick={()=>console.log("clicked")}>
-                    <AddShoppingCartIcon />
-                  </Drawer>
+                  <StyledButton onClick={() => setCartOpen(true)}>
+                      <Badge
+                          badgeContent={getTotalItems(cartItems)}
+                          color="error"
+                      >
+                          <AddShoppingCartIcon />
+                      </Badge>
+                  </StyledButton>
               </div>
 
               <div className="content">
-                  <Grid container spacing={4}>
+                  <Grid
+                      container
+                      spacing={4}
+                      justifyContent="center"
+                      alignItems="center"
+                  >
                       {data?.map((item) => (
                           <Grid
-                              item
                               key={item.id}
-                              xs={6}
-                              sm={3}
+                              // xs={6}
+                              // sm={3}
                               sx={{ display: "flex", justifyContent: "center" }}
                           >
                               <Item
