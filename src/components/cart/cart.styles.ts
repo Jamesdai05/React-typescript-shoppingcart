@@ -5,7 +5,7 @@ export const Wrapper = styled.aside`
     width: 500px;
     padding: 20px;
 
-    h2{
+    .total{
       display: flex;
       justify-content:flex-end;
     }

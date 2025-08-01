@@ -29,7 +29,7 @@ const Cart = ({cartItems, addToCart, removeFromCart}:CartProps) => {
       <h2>Your shopping cart</h2>
       {cartItems?.length===0 && <p>No Items in the cart.</p>}
       {cartItems?.map((item:CartItemType)=><CartItem key={item.id} item={item} addToCart={addToCart} removeFromCart={removeFromCart}/>)}
-      <h2>Total:${calculateTotal(cartItems).toFixed(2)}</h2>
+      <h2 className="total">Total:${calculateTotal(cartItems).toFixed(2)}</h2>
     </Wrapper>);
 };
 export default Cart
