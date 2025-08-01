@@ -18,7 +18,7 @@ const CartItem = ({item,addToCart,removeFromCart}:ItemProps) => {
       <Wrapper>
           <div>
               <h3>{item.title}</h3>
-              <div className="infomation">
+              <div className="information">
                   <p>Price: ${item.price}</p>
                   <p>Total: ${Number(item.amount * item.price).toFixed(2)}</p>
               </div>
@@ -31,9 +31,7 @@ const CartItem = ({item,addToCart,removeFromCart}:ItemProps) => {
                   >
                       -
                   </Button>
-              </div>
-              {item.amount}
-              <div className="buttons">
+                  <p>{item.amount}</p>
                   <Button
                       size="small"
                       disableElevation

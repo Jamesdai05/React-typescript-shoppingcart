@@ -56,6 +56,7 @@ function App() {
       }else{
         return [...a,item]
       }
+      // inital state as [] to cast the type.
     },[] as CartItemType[])
   })
 
